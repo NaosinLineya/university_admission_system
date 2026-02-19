@@ -1,0 +1,580 @@
+-- Database: university_admission_system
+
+-- Step 1: Create Database
+CREATE DATABASE university_admission_system;
+
+-- Step 2: Use Database
+USE university_admission_system;
+
+-- 1. Student Table
+CREATE TABLE Student (
+    student_id INT PRIMARY KEY,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50),
+    date_of_birth DATE,
+    gender VARCHAR(10),
+    email VARCHAR(100),
+    phone VARCHAR(20),
+    address VARCHAR(255),
+    national_id VARCHAR(30),
+    high_school_name VARCHAR(100),
+    high_school_gpa DECIMAL(3,2)
+);
+
+-- 2. ApplicationForm Table
+CREATE TABLE ApplicationForm (
+    application_id INT PRIMARY KEY,
+    student_id INT,
+    program_id INT,
+    application_date DATE,
+    status VARCHAR(30),
+    remarks VARCHAR(255)
+);
+
+-- 3. Payment Table
+CREATE TABLE Payment (
+    payment_id INT PRIMARY KEY,
+    application_id INT,
+    amount DECIMAL(10,2),
+    payment_date DATE,
+    payment_method VARCHAR(50),
+    transaction_id VARCHAR(50),
+    status VARCHAR(30)
+);
+
+-- 4. AdmitCard Table
+CREATE TABLE AdmitCard (
+    admit_id INT PRIMARY KEY,
+    application_id INT,
+    exam_center VARCHAR(100),
+    exam_date DATE,
+    seat_number VARCHAR(20),
+    issued_date DATE
+);
+
+-- 5. Result Table
+CREATE TABLE Result (
+    result_id INT PRIMARY KEY,
+    application_id INT,
+    exam_score DECIMAL(5,2),
+    interview_score DECIMAL(5,2),
+    total_score DECIMAL(6,2),
+    result_status VARCHAR(30),
+    remarks VARCHAR(255)
+);
+
+-- 6. Program Table
+CREATE TABLE Program (
+    program_id INT PRIMARY KEY,
+    program_name VARCHAR(100),
+    faculty VARCHAR(100),
+    duration_years INT,
+    available_seats INT
+);
+
+-- 7. SubjectChoice Table
+CREATE TABLE SubjectChoice (
+    choice_id INT PRIMARY KEY,
+    application_id INT,
+    first_choice_program_id INT,
+    second_choice_program_id INT,
+    third_choice_program_id INT
+);
+
+-- 8. DocumentSubmission Table
+CREATE TABLE DocumentSubmission (
+    submission_id INT PRIMARY KEY,
+    application_id INT,
+    document_type VARCHAR(100),
+    file_path VARCHAR(255),
+    submission_date DATE
+);
+
+-- 9. AdmittedStudent Table
+CREATE TABLE AdmittedStudent (
+    admission_id INT PRIMARY KEY,
+    student_id INT,
+    program_id INT,
+    admission_date DATE,
+    roll_number VARCHAR(20),
+    status VARCHAR(30)
+);
+
+-- 10. Admin Table
+CREATE TABLE Admin (
+    admin_id INT PRIMARY KEY,
+    username VARCHAR(50),
+    password VARCHAR(255),
+    email VARCHAR(100),
+    role VARCHAR(30)
+);
+INSERT INTO Student (student_id, first_name, last_name, date_of_birth, gender, email, phone, address, national_id, high_school_name, high_school_gpa) VALUES
+(1, 'Ayaan', 'Rahman', '2003-05-12', 'Male', 'ayaan.rahman@email.com', '01710000001', 'Dhaka, Bangladesh', '1234567890', 'Dhaka High School', 4.50),
+(2, 'Nadia', 'Khan', '2002-11-20', 'Female', 'nadia.khan@email.com', '01710000002', 'Chittagong, Bangladesh', '1234567891', 'Chittagong High School', 4.20),
+(3, 'Rafi', 'Ahmed', '2003-03-15', 'Male', 'rafi.ahmed@email.com', '01710000003', 'Dhaka, Bangladesh', '1234567892', 'Uttara High School', 3.80),
+(4, 'Sara', 'Hossain', '2003-07-10', 'Female', 'sara.hossain@email.com', '01710000004', 'Sylhet, Bangladesh', '1234567893', 'Sylhet High School', 4.00),
+(5, 'Tanvir', 'Chowdhury', '2002-09-30', 'Male', 'tanvir.chowdhury@email.com', '01710000005', 'Dhaka, Bangladesh', '1234567894', 'Mirpur High School', 3.60),
+(6, 'Mahi', 'Islam', '2003-01-25', 'Female', 'mahi.islam@email.com', '01710000006', 'Rajshahi, Bangladesh', '1234567895', 'Rajshahi High School', 4.10),
+(7, 'Farhan', 'Siddique', '2002-12-05', 'Male', 'farhan.siddique@email.com', '01710000007', 'Khulna, Bangladesh', '1234567896', 'Khulna High School', 3.90),
+(8, 'Jannat', 'Shah', '2003-08-18', 'Female', 'jannat.shah@email.com', '01710000008', 'Dhaka, Bangladesh', '1234567897', 'Banani High School', 4.30),
+(9, 'Omar', 'Rahim', '2002-10-22', 'Male', 'omar.rahim@email.com', '01710000009', 'Barishal, Bangladesh', '1234567898', 'Barishal High School', 3.70),
+(10, 'Lina', 'Akter', '2003-04-14', 'Female', 'lina.akter@email.com', '01710000010', 'Dhaka, Bangladesh', '1234567899', 'Gulshan High School', 4.25);
+INSERT INTO Program (program_id, program_name, faculty, duration_years, available_seats) VALUES
+(1, 'BSc in Computer Science', 'Science & Technology', 4, 50),
+(2, 'BBA in Accounting', 'Business', 4, 40),
+(3, 'BA in English Literature', 'Arts', 3, 35),
+(4, 'BSc in Biotechnology', 'Science & Technology', 4, 30),
+(5, 'BSc in Physics', 'Science & Technology', 4, 25),
+(6, 'BSc in Mathematics', 'Science & Technology', 4, 30),
+(7, 'BSc in Environmental Science', 'Science & Technology', 4, 20),
+(8, 'BBA in Marketing', 'Business', 4, 40),
+(9, 'BA in Political Science', 'Arts', 3, 30),
+(10, 'BSc in Chemistry', 'Science & Technology', 4, 25);
+INSERT INTO ApplicationForm (application_id, student_id, program_id, application_date, status, remarks) VALUES
+(1, 1, 1, '2025-06-01', 'Pending', ''),
+(2, 2, 2, '2025-06-02', 'Approved', 'Good GPA'),
+(3, 3, 3, '2025-06-03', 'Rejected', 'Low GPA'),
+(4, 4, 1, '2025-06-04', 'Approved', ''),
+(5, 5, 4, '2025-06-05', 'Pending', ''),
+(6, 6, 2, '2025-06-06', 'Approved', ''),
+(7, 7, 1, '2025-06-07', 'Rejected', 'Incomplete documents'),
+(8, 8, 5, '2025-06-08', 'Approved', ''),
+(9, 9, 6, '2025-06-09', 'Pending', ''),
+(10, 10, 3, '2025-06-10', 'Approved', '');
+INSERT INTO Payment (payment_id, application_id, amount, payment_date, payment_method, transaction_id, status) VALUES
+(1, 1, 1500.00, '2025-06-10', 'Credit Card', 'TXN1001', 'Completed'),
+(2, 2, 1500.00, '2025-06-12', 'Bkash', 'TXN1002', 'Completed'),
+(3, 3, 1500.00, '2025-06-13', 'Nagad', 'TXN1003', 'Failed'),
+(4, 4, 1500.00, '2025-06-14', 'Credit Card', 'TXN1004', 'Completed'),
+(5, 5, 1500.00, '2025-06-15', 'Bkash', 'TXN1005', 'Pending'),
+(6, 6, 1500.00, '2025-06-16', 'Credit Card', 'TXN1006', 'Completed'),
+(7, 7, 1500.00, '2025-06-17', 'Nagad', 'TXN1007', 'Completed'),
+(8, 8, 1500.00, '2025-06-18', 'Bkash', 'TXN1008', 'Completed'),
+(9, 9, 1500.00, '2025-06-19', 'Credit Card', 'TXN1009', 'Pending'),
+(10, 10, 1500.00, '2025-06-20', 'Bkash', 'TXN1010', 'Completed');
+
+INSERT INTO AdmitCard (admit_id, application_id, exam_center, exam_date, seat_number, issued_date) VALUES
+(1, 1, 'Dhaka Exam Center', '2025-07-01', 'A101', '2025-06-20'),
+(2, 2, 'Chittagong Exam Center', '2025-07-02', 'B102', '2025-06-21'),
+(3, 3, 'Dhaka Exam Center', '2025-07-03', 'C103', '2025-06-22'),
+(4, 4, 'Sylhet Exam Center', '2025-07-04', 'D104', '2025-06-23'),
+(5, 5, 'Rajshahi Exam Center', '2025-07-05', 'E105', '2025-06-24'),
+(6, 6, 'Khulna Exam Center', '2025-07-06', 'F106', '2025-06-25'),
+(7, 7, 'Dhaka Exam Center', '2025-07-07', 'G107', '2025-06-26'),
+(8, 8, 'Dhaka Exam Center', '2025-07-08', 'H108', '2025-06-27'),
+(9, 9, 'Barishal Exam Center', '2025-07-09', 'I109', '2025-06-28'),
+(10, 10, 'Dhaka Exam Center', '2025-07-10', 'J110', '2025-06-29');
+
+INSERT INTO Student (student_id, first_name, last_name, date_of_birth, gender, email, phone, address, national_id, high_school_name, high_school_gpa) VALUES
+(11, 'Aisha', 'Rahman', '2003-02-15', 'Female', 'aisha.rahman@email.com', '01710000011', 'Dhaka, Bangladesh', '1234567810', 'Dhanmondi High School', 4.15),
+(12, 'Arif', 'Haque', '2002-08-23', 'Male', 'arif.haque@email.com', '01710000012', 'Chittagong, Bangladesh', '1234567811', 'Chittagong Grammar', 3.95),
+(13, 'Mona', 'Khatun', '2003-11-02', 'Female', 'mona.khatun@email.com', '01710000013', 'Dhaka, Bangladesh', '1234567812', 'Banani High School', 4.35),
+(14, 'Rashed', 'Karim', '2002-07-19', 'Male', 'rashed.karim@email.com', '01710000014', 'Sylhet, Bangladesh', '1234567813', 'Sylhet Public School', 3.70),
+(15, 'Sohana', 'Akter', '2003-04-05', 'Female', 'sohana.akter@email.com', '01710000015', 'Dhaka, Bangladesh', '1234567814', 'Mirpur School', 4.00),
+(16, 'Shakib', 'Islam', '2002-12-25', 'Male', 'shakib.islam@email.com', '01710000016', 'Khulna, Bangladesh', '1234567815', 'Khulna High School', 3.80),
+(17, 'Nusrat', 'Shah', '2003-01-12', 'Female', 'nusrat.shah@email.com', '01710000017', 'Rajshahi, Bangladesh', '1234567816', 'Rajshahi High School', 4.10),
+(18, 'Imran', 'Siddique', '2002-09-17', 'Male', 'imran.siddique@email.com', '01710000018', 'Dhaka, Bangladesh', '1234567817', 'Uttara High School', 3.65),
+(19, 'Tania', 'Rahim', '2003-03-28', 'Female', 'tania.rahim@email.com', '01710000019', 'Barishal, Bangladesh', '1234567818', 'Barishal High School', 4.05),
+(20, 'Fahim', 'Haque', '2002-10-05', 'Male', 'fahim.haque@email.com', '01710000020', 'Dhaka, Bangladesh', '1234567819', 'Gulshan High School', 3.90),
+(21, 'Rumana', 'Begum', '2003-06-12', 'Female', 'rumana.begum@email.com', '01710000021', 'Dhaka, Bangladesh', '1234567820', 'Dhanmondi High School', 4.25),
+(22, 'Jahid', 'Khan', '2002-11-30', 'Male', 'jahid.khan@email.com', '01710000022', 'Chittagong, Bangladesh', '1234567821', 'Chittagong High School', 3.80),
+(23, 'Nabila', 'Akter', '2003-08-21', 'Female', 'nabila.akter@email.com', '01710000023', 'Dhaka, Bangladesh', '1234567822', 'Banani High School', 4.20),
+(24, 'Sabbir', 'Rahim', '2002-09-09', 'Male', 'sabbir.rahim@email.com', '01710000024', 'Sylhet, Bangladesh', '1234567823', 'Sylhet Public School', 3.60),
+(25, 'Mim', 'Islam', '2003-02-19', 'Female', 'mim.islam@email.com', '01710000025', 'Dhaka, Bangladesh', '1234567824', 'Mirpur School', 4.10),
+(26, 'Rafid', 'Chowdhury', '2002-12-14', 'Male', 'rafid.chowdhury@email.com', '01710000026', 'Khulna, Bangladesh', '1234567825', 'Khulna High School', 3.75),
+(27, 'Sharmin', 'Khatun', '2003-01-30', 'Female', 'sharmin.khatun@email.com', '01710000027', 'Rajshahi, Bangladesh', '1234567826', 'Rajshahi High School', 4.05),
+(28, 'Anik', 'Rahman', '2002-07-07', 'Male', 'anik.rahman@email.com', '01710000028', 'Dhaka, Bangladesh', '1234567827', 'Uttara High School', 3.85),
+(29, 'Mina', 'Shah', '2003-05-22', 'Female', 'mina.shah@email.com', '01710000029', 'Barishal, Bangladesh', '1234567828', 'Barishal High School', 4.15),
+(30, 'Rakib', 'Haque', '2002-10-18', 'Male', 'rakib.haque@email.com', '01710000030', 'Dhaka, Bangladesh', '1234567829', 'Gulshan High School', 3.95);
+
+INSERT INTO Program (program_id, program_name, faculty, duration_years, available_seats) VALUES
+(11, 'BSc in Data Science', 'Science & Technology', 4, 40),
+(12, 'BSc in AI & Robotics', 'Science & Technology', 4, 30),
+(13, 'BSc in Statistics', 'Science & Technology', 4, 25),
+(14, 'BSc in Microbiology', 'Science & Technology', 4, 20),
+(15, 'BA in Sociology', 'Arts', 3, 30),
+(16, 'BA in History', 'Arts', 3, 25),
+(17, 'BBA in Finance', 'Business', 4, 40),
+(18, 'BBA in Human Resource', 'Business', 4, 35),
+(19, 'BSc in Software Engineering', 'Science & Technology', 4, 50),
+(20, 'BSc in Civil Engineering', 'Engineering', 4, 30),
+(21, 'BSc in Mechanical Engineering', 'Engineering', 4, 30),
+(22, 'BA in Philosophy', 'Arts', 3, 25),
+(23, 'BA in Political Economy', 'Arts', 3, 30),
+(24, 'BBA in International Business', 'Business', 4, 35),
+(25, 'BSc in Electrical Engineering', 'Engineering', 4, 25),
+(26, 'BSc in Chemical Engineering', 'Engineering', 4, 20),
+(27, 'BSc in Environmental Engineering', 'Engineering', 4, 20),
+(28, 'BSc in Graphic Design', 'Arts & Technology', 4, 25),
+(29, 'BA in Media Studies', 'Arts', 3, 30),
+(30, 'BSc in Nursing', 'Health Science', 4, 40);
+INSERT INTO ApplicationForm (application_id, student_id, program_id, application_date, status, remarks) VALUES
+(11, 11, 11, '2025-06-11', 'Approved', ''),
+(12, 12, 12, '2025-06-12', 'Pending', ''),
+(13, 13, 13, '2025-06-13', 'Rejected', 'GPA too low'),
+(14, 14, 14, '2025-06-14', 'Approved', ''),
+(15, 15, 15, '2025-06-15', 'Pending', ''),
+(16, 16, 16, '2025-06-16', 'Approved', ''),
+(17, 17, 17, '2025-06-17', 'Rejected', 'Incomplete documents'),
+(18, 18, 18, '2025-06-18', 'Pending', ''),
+(19, 19, 19, '2025-06-19', 'Approved', ''),
+(20, 20, 20, '2025-06-20', 'Pending', ''),
+(21, 21, 21, '2025-06-21', 'Approved', ''),
+(22, 22, 22, '2025-06-22', 'Rejected', 'Low GPA'),
+(23, 23, 23, '2025-06-23', 'Pending', ''),
+(24, 24, 24, '2025-06-24', 'Approved', ''),
+(25, 25, 25, '2025-06-25', 'Rejected', 'Incomplete forms'),
+(26, 26, 26, '2025-06-26', 'Pending', ''),
+(27, 27, 27, '2025-06-27', 'Approved', ''),
+(28, 28, 28, '2025-06-28', 'Pending', ''),
+(29, 29, 29, '2025-06-29', 'Rejected', 'Low GPA'),
+(30, 30, 30, '2025-06-30', 'Approved', '');
+INSERT INTO Payment (payment_id, application_id, amount, payment_date, payment_method, transaction_id, status) VALUES
+(11, 11, 1500.00, '2025-06-21', 'Credit Card', 'TXN1011', 'Completed'),
+(12, 12, 1500.00, '2025-06-22', 'Bkash', 'TXN1012', 'Pending'),
+(13, 13, 1500.00, '2025-06-23', 'Nagad', 'TXN1013', 'Failed'),
+(14, 14, 1500.00, '2025-06-24', 'Credit Card', 'TXN1014', 'Completed'),
+(15, 15, 1500.00, '2025-06-25', 'Bkash', 'TXN1015', 'Completed'),
+(16, 16, 1500.00, '2025-06-26', 'Credit Card', 'TXN1016', 'Completed'),
+(17, 17, 1500.00, '2025-06-27', 'Nagad', 'TXN1017', 'Failed'),
+(18, 18, 1500.00, '2025-06-28', 'Bkash', 'TXN1018', 'Pending'),
+(19, 19, 1500.00, '2025-06-29', 'Credit Card', 'TXN1019', 'Completed'),
+(20, 20, 1500.00, '2025-06-30', 'Bkash', 'TXN1020', 'Completed'),
+(21, 21, 1500.00, '2025-07-01', 'Credit Card', 'TXN1021', 'Completed'),
+(22, 22, 1500.00, '2025-07-02', 'Bkash', 'TXN1022', 'Failed'),
+(23, 23, 1500.00, '2025-07-03', 'Nagad', 'TXN1023', 'Pending'),
+(24, 24, 1500.00, '2025-07-04', 'Credit Card', 'TXN1024', 'Completed'),
+(25, 25, 1500.00, '2025-07-05', 'Bkash', 'TXN1025', 'Failed'),
+(26, 26, 1500.00, '2025-07-06', 'Credit Card', 'TXN1026', 'Completed'),
+(27, 27, 1500.00, '2025-07-07', 'Nagad', 'TXN1027', 'Completed'),
+(28, 28, 1500.00, '2025-07-08', 'Bkash', 'TXN1028', 'Pending'),
+(29, 29, 1500.00, '2025-07-09', 'Credit Card', 'TXN1029', 'Failed'),
+(30, 30, 1500.00, '2025-07-10', 'Bkash', 'TXN1030', 'Completed');
+INSERT INTO AdmitCard (admit_id, application_id, exam_center, exam_date, seat_number, issued_date) VALUES
+(11, 11, 'Dhaka Exam Center', '2025-07-11', 'K111', '2025-07-01'),
+(12, 12, 'Chittagong Exam Center', '2025-07-12', 'L112', '2025-07-02'),
+(13, 13, 'Sylhet Exam Center', '2025-07-13', 'M113', '2025-07-03'),
+(14, 14, 'Dhaka Exam Center', '2025-07-14', 'N114', '2025-07-04'),
+(15, 15, 'Rajshahi Exam Center', '2025-07-15', 'O115', '2025-07-05'),
+(16, 16, 'Khulna Exam Center', '2025-07-16', 'P116', '2025-07-06'),
+(17, 17, 'Dhaka Exam Center', '2025-07-17', 'Q117', '2025-07-07'),
+(18, 18, 'Barishal Exam Center', '2025-07-18', 'R118', '2025-07-08'),
+(19, 19, 'Dhaka Exam Center', '2025-07-19', 'S119', '2025-07-09'),
+(20, 20, 'Chittagong Exam Center', '2025-07-20', 'T120', '2025-07-10'),
+(21, 21, 'Dhaka Exam Center', '2025-07-21', 'U121', '2025-07-11'),
+(22, 22, 'Sylhet Exam Center', '2025-07-22', 'V122', '2025-07-12'),
+(23, 23, 'Dhaka Exam Center', '2025-07-23', 'W123', '2025-07-13'),
+(24, 24, 'Rajshahi Exam Center', '2025-07-24', 'X124', '2025-07-14'),
+(25, 25, 'Khulna Exam Center', '2025-07-25', 'Y125', '2025-07-15'),
+(26, 26, 'Dhaka Exam Center', '2025-07-26', 'Z126', '2025-07-16'),
+(27, 27, 'Barishal Exam Center', '2025-07-27', 'A127', '2025-07-17'),
+(28, 28, 'Dhaka Exam Center', '2025-07-28', 'B128', '2025-07-18'),
+(29, 29, 'Chittagong Exam Center', '2025-07-29', 'C129', '2025-07-19'),
+(30, 30, 'Dhaka Exam Center', '2025-07-30', 'D130', '2025-07-20');
+INSERT INTO Result (result_id, application_id, exam_score, interview_score, total_score, result_status, remarks) VALUES
+(1, 1, 85.00, 90.00, 87.50, 'Passed', 'Excellent performance'),
+(2, 2, 75.00, 80.00, 77.50, 'Passed', ''),
+(3, 3, 50.00, 55.00, 52.50, 'Failed', 'Low scores'),
+(4, 4, 88.00, 85.00, 86.50, 'Passed', ''),
+(5, 5, 60.00, 65.00, 62.50, 'Failed', ''),
+(6, 6, 78.00, 82.00, 80.00, 'Passed', ''),
+(7, 7, 40.00, 45.00, 42.50, 'Failed', 'Incomplete exam'),
+(8, 8, 90.00, 92.00, 91.00, 'Passed', 'Top scorer'),
+(9, 9, 70.00, 75.00, 72.50, 'Passed', ''),
+(10, 10, 65.00, 68.00, 66.50, 'Passed', ''),
+(11, 11, 82.00, 85.00, 83.50, 'Passed', ''),
+(12, 12, 55.00, 60.00, 57.50, 'Failed', 'Below cutoff'),
+(13, 13, 48.00, 50.00, 49.00, 'Failed', ''),
+(14, 14, 90.00, 88.00, 89.00, 'Passed', ''),
+(15, 15, 60.00, 62.00, 61.00, 'Failed', ''),
+(16, 16, 78.00, 80.00, 79.00, 'Passed', ''),
+(17, 17, 45.00, 50.00, 47.50, 'Failed', 'Low marks'),
+(18, 18, 85.00, 87.00, 86.00, 'Passed', ''),
+(19, 19, 70.00, 73.00, 71.50, 'Passed', ''),
+(20, 20, 68.00, 70.00, 69.00, 'Passed', ''),
+(21, 21, 80.00, 85.00, 82.50, 'Passed', ''),
+(22, 22, 50.00, 52.00, 51.00, 'Failed', ''),
+(23, 23, 60.00, 63.00, 61.50, 'Failed', ''),
+(24, 24, 88.00, 90.00, 89.00, 'Passed', ''),
+(25, 25, 55.00, 58.00, 56.50, 'Failed', ''),
+(26, 26, 78.00, 80.00, 79.00, 'Passed', ''),
+(27, 27, 65.00, 68.00, 66.50, 'Passed', ''),
+(28, 28, 72.00, 75.00, 73.50, 'Passed', ''),
+(29, 29, 48.00, 50.00, 49.00, 'Failed', ''),
+(30, 30, 90.00, 92.00, 91.00, 'Passed', 'Excellent');
+INSERT INTO SubjectChoice (choice_id, application_id, first_choice_program_id, second_choice_program_id, third_choice_program_id) VALUES
+(1, 1, 1, 19, 11),
+(2, 2, 2, 8, 17),
+(3, 3, 3, 9, 22),
+(4, 4, 1, 19, 12),
+(5, 5, 4, 14, 20),
+(6, 6, 2, 17, 8),
+(7, 7, 1, 19, 11),
+(8, 8, 5, 6, 15),
+(9, 9, 6, 1, 19),
+(10, 10, 3, 22, 23),
+(11, 11, 11, 12, 19),
+(12, 12, 12, 19, 17),
+(13, 13, 13, 23, 22),
+(14, 14, 1, 19, 12),
+(15, 15, 15, 16, 23),
+(16, 16, 17, 2, 8),
+(17, 17, 18, 24, 8),
+(18, 18, 19, 1, 11),
+(19, 19, 20, 25, 26),
+(20, 20, 21, 25, 26),
+(21, 21, 21, 22, 23),
+(22, 22, 22, 23, 16),
+(23, 23, 23, 15, 22),
+(24, 24, 24, 17, 18),
+(25, 25, 25, 26, 27),
+(26, 26, 26, 20, 25),
+(27, 27, 27, 28, 29),
+(28, 28, 28, 29, 30),
+(29, 29, 29, 30, 28),
+(30, 30, 30, 11, 12);
+INSERT INTO DocumentSubmission (submission_id, application_id, document_type, file_path, submission_date) VALUES
+(1, 1, 'High School Transcript', '/docs/student1/transcript.pdf', '2025-06-05'),
+(2, 2, 'Recommendation Letter', '/docs/student2/recommendation.pdf', '2025-06-06'),
+(3, 3, 'ID Proof', '/docs/student3/id.pdf', '2025-06-07'),
+(4, 4, 'High School Transcript', '/docs/student4/transcript.pdf', '2025-06-08'),
+(5, 5, 'Recommendation Letter', '/docs/student5/recommendation.pdf', '2025-06-09'),
+(6, 6, 'ID Proof', '/docs/student6/id.pdf', '2025-06-10'),
+(7, 7, 'High School Transcript', '/docs/student7/transcript.pdf', '2025-06-11'),
+(8, 8, 'Recommendation Letter', '/docs/student8/recommendation.pdf', '2025-06-12'),
+(9, 9, 'ID Proof', '/docs/student9/id.pdf', '2025-06-13'),
+(10, 10, 'High School Transcript', '/docs/student10/transcript.pdf', '2025-06-14'),
+(11, 11, 'High School Transcript', '/docs/student11/transcript.pdf', '2025-06-15'),
+(12, 12, 'Recommendation Letter', '/docs/student12/recommendation.pdf', '2025-06-16'),
+(13, 13, 'ID Proof', '/docs/student13/id.pdf', '2025-06-17'),
+(14, 14, 'High School Transcript', '/docs/student14/transcript.pdf', '2025-06-18'),
+(15, 15, 'Recommendation Letter', '/docs/student15/recommendation.pdf', '2025-06-19'),
+(16, 16, 'ID Proof', '/docs/student16/id.pdf', '2025-06-20'),
+(17, 17, 'High School Transcript', '/docs/student17/transcript.pdf', '2025-06-21'),
+(18, 18, 'Recommendation Letter', '/docs/student18/recommendation.pdf', '2025-06-22'),
+(19, 19, 'ID Proof', '/docs/student19/id.pdf', '2025-06-23'),
+(20, 20, 'High School Transcript', '/docs/student20/transcript.pdf', '2025-06-24'),
+(21, 21, 'High School Transcript', '/docs/student21/transcript.pdf', '2025-06-25'),
+(22, 22, 'Recommendation Letter', '/docs/student22/recommendation.pdf', '2025-06-26'),
+(23, 23, 'ID Proof', '/docs/student23/id.pdf', '2025-06-27'),
+(24, 24, 'High School Transcript', '/docs/student24/transcript.pdf', '2025-06-28'),
+(25, 25, 'Recommendation Letter', '/docs/student25/recommendation.pdf', '2025-06-29'),
+(26, 26, 'ID Proof', '/docs/student26/id.pdf', '2025-06-30'),
+(27, 27, 'High School Transcript', '/docs/student27/transcript.pdf', '2025-07-01'),
+(28, 28, 'Recommendation Letter', '/docs/student28/recommendation.pdf', '2025-07-02'),
+(29, 29, 'ID Proof', '/docs/student29/id.pdf', '2025-07-03'),
+(30, 30, 'High School Transcript', '/docs/student30/transcript.pdf', '2025-07-04');
+INSERT INTO AdmittedStudent (admission_id, student_id, program_id, admission_date, roll_number, status) VALUES
+(1, 1, 1, '2025-08-01', 'CS2025001', 'Active'),
+(2, 2, 2, '2025-08-02', 'BA2025002', 'Active'),
+(3, 4, 1, '2025-08-03', 'CS2025004', 'Active'),
+(4, 6, 2, '2025-08-04', 'BA2025006', 'Active'),
+(5, 8, 5, '2025-08-05', 'PH2025008', 'Active'),
+(6, 9, 6, '2025-08-06', 'MA2025009', 'Active'),
+(7, 10, 3, '2025-08-07', 'EL2025010', 'Active'),
+(8, 11, 11, '2025-08-08', 'DS2025011', 'Active'),
+(9, 14, 14, '2025-08-09', 'MB2025014', 'Active'),
+(10, 16, 16, '2025-08-10', 'HI2025016', 'Active'),
+(11, 18, 18, '2025-08-11', 'HR2025018', 'Active'),
+(12, 19, 19, '2025-08-12', 'SE2025019', 'Active'),
+(13, 20, 20, '2025-08-13', 'CE2025020', 'Active'),
+(14, 21, 21, '2025-08-14', 'ME2025021', 'Active'),
+(15, 24, 24, '2025-08-15', 'IB2025024', 'Active'),
+(16, 27, 27, '2025-08-16', 'EE2025027', 'Active'),
+(17, 28, 28, '2025-08-17', 'GD2025028', 'Active'),
+(18, 30, 30, '2025-08-18', 'NU2025030', 'Active');
+INSERT INTO Admin (admin_id, username, password, email, role) VALUES
+(1, 'admin1', 'pass123', 'admin1@university.com', 'SuperAdmin'),
+(2, 'admin2', 'pass234', 'admin2@university.com', 'Admissions'),
+(3, 'admin3', 'pass345', 'admin3@university.com', 'Exams'),
+(4, 'admin4', 'pass456', 'admin4@university.com', 'Finance'),
+(5, 'admin5', 'pass567', 'admin5@university.com', 'Records');
+
+ALTER TABLE ApplicationForm
+ADD ssc_result DECIMAL(3,2),
+ADD hsc_result DECIMAL(3,2);
+DELETE FROM ApplicationForm;
+DELIMITER $$
+
+CREATE TRIGGER check_gpa_before_insert
+BEFORE INSERT ON ApplicationForm
+FOR EACH ROW
+BEGIN
+    IF NEW.ssc_result < 4.5 OR NEW.hsc_result < 4.5 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Application rejected: SSC and HSC results must be at least 4.5.';
+    END IF;
+END $$
+
+DELIMITER ;
+INSERT INTO ApplicationForm
+(application_id, student_id, program_id, application_date, status, remarks, ssc_result, hsc_result)
+VALUES
+(1, 101, 1, '2025-06-01', 'Pending', '', 4.75, 4.60),
+(2, 102, 2, '2025-06-02', 'Pending', '', 4.80, 4.70),
+(3, 103, 3, '2025-06-03', 'Pending', '', 4.90, 4.85),
+(4, 104, 1, '2025-06-04', 'Pending', '', 4.50, 4.50),
+(5, 105, 4, '2025-06-05', 'Pending', '', 4.95, 4.80),
+(6, 106, 2, '2025-06-06', 'Pending', '', 4.70, 4.60),
+(7, 107, 1, '2025-06-07', 'Pending', '', 4.85, 4.75),
+(8, 108, 5, '2025-06-08', 'Pending', '', 4.90, 4.90),
+(9, 109, 6, '2025-06-09', 'Pending', '', 4.60, 4.55),
+(10, 110, 3, '2025-06-10', 'Pending', '', 4.75, 4.65),
+(11, 111, 7, '2025-06-11', 'Pending', '', 4.80, 4.70),
+(12, 112, 8, '2025-06-12', 'Pending', '', 4.85, 4.80),
+(13, 113, 9, '2025-06-13', 'Pending', '', 4.90, 4.85),
+(14, 114, 10, '2025-06-14', 'Pending', '', 4.50, 4.55),
+(15, 115, 11, '2025-06-15', 'Pending', '', 4.75, 4.70),
+(16, 116, 12, '2025-06-16', 'Pending', '', 4.80, 4.75),
+(17, 117, 13, '2025-06-17', 'Pending', '', 4.85, 4.80),
+(18, 118, 14, '2025-06-18', 'Pending', '', 4.90, 4.85),
+(19, 119, 15, '2025-06-19', 'Pending', '', 4.70, 4.60),
+(20, 120, 16, '2025-06-20', 'Pending', '', 4.65, 4.55);
+CREATE TABLE SubjectChoice_New (
+    choice_id INT PRIMARY KEY,
+    application_id INT,
+    program_id INT,
+    choice_order INT
+);
+INSERT INTO SubjectChoice_New (choice_id, application_id, program_id, choice_order) VALUES
+(1, 1, 1, 1),
+(2, 1, 2, 2),
+(3, 1, 3, 3),
+(4, 2, 2, 1),
+(5, 2, 3, 2),
+(6, 2, 4, 3),
+(7, 3, 3, 1),
+(8, 3, 5, 2),
+(9, 3, 6, 3),
+(10, 4, 1, 1),
+(11, 4, 4, 2),
+(12, 4, 5, 3),
+(13, 5, 4, 1),
+(14, 5, 2, 2),
+(15, 5, 3, 3),
+(16, 6, 2, 1),
+(17, 6, 6, 2),
+(18, 6, 1, 3),
+(19, 7, 1, 1),
+(20, 7, 7, 2),
+(21, 7, 3, 3),
+(22, 8, 5, 1),
+(23, 8, 6, 2),
+(24, 8, 4, 3),
+(25, 9, 6, 1),
+(26, 9, 7, 2),
+(27, 9, 2, 3),
+(28, 10, 3, 1),
+(29, 10, 1, 2),
+(30, 10, 5, 3),
+(31, 11, 7, 1),
+(32, 11, 8, 2),
+(33, 11, 9, 3),
+(34, 12, 8, 1),
+(35, 12, 5, 2),
+(36, 12, 6, 3),
+(37, 13, 9, 1),
+(38, 13, 10, 2),
+(39, 13, 11, 3),
+(40, 14, 10, 1),
+(41, 14, 11, 2),
+(42, 14, 12, 3),
+(43, 15, 11, 1),
+(44, 15, 12, 2),
+(45, 15, 13, 3),
+(46, 16, 12, 1),
+(47, 16, 13, 2),
+(48, 16, 14, 3),
+(49, 17, 13, 1),
+(50, 17, 14, 2),
+(51, 17, 15, 3),
+(52, 18, 14, 1),
+(53, 18, 15, 2),
+(54, 18, 16, 3),
+(55, 19, 15, 1),
+(56, 19, 16, 2),
+(57, 19, 1, 3),
+(58, 20, 16, 1),
+(59, 20, 1, 2),
+(60, 20, 2, 3);
+CREATE TABLE StudentResult (
+    student_id INT PRIMARY KEY,
+    ssc_result DECIMAL(3,2) NOT NULL,
+    hsc_result DECIMAL(3,2) NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES Student(student_id)
+);
+CREATE TABLE ApplicationForm_New (
+    application_id INT PRIMARY KEY,
+    student_id INT NOT NULL,
+    program_id INT NOT NULL,
+    application_date DATE NOT NULL,
+    status VARCHAR(30),
+    remarks VARCHAR(255),
+    FOREIGN KEY (student_id) REFERENCES StudentResult(student_id),
+    FOREIGN KEY (program_id) REFERENCES Program(program_id)
+);
+DELIMITER $$
+
+CREATE TRIGGER trg_studentresult_check
+BEFORE INSERT ON StudentResult
+FOR EACH ROW
+BEGIN
+    IF NEW.ssc_result < 4.5 OR NEW.hsc_result < 4.5 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Cannot insert: SSC and HSC results must be at least 4.5';
+    END IF;
+END$$
+
+DELIMITER ;
+DELIMITER $$
+
+CREATE PROCEDURE insert_result (
+    IN p_application_id INT,
+    IN p_exam_score INT,
+    IN p_interview_score INT
+)
+BEGIN
+    DECLARE total INT;
+
+    SET total = p_exam_score + p_interview_score;
+
+    INSERT INTO result (
+        application_id,
+        exam_score,
+        interview_score,
+        total_score,
+        result_status
+    )
+    VALUES (
+        p_application_id,
+        p_exam_score,
+        p_interview_score,
+        total,
+        IF(total >= 60, 'Pass', 'Fail')
+    );
+END $$
+
+DELIMITER ;
+DELIMITER $$
+
+CREATE PROCEDURE submit_application (
+    IN p_student_id INT,
+    IN p_program_id INT,
+    IN p_application_date DATE
+)
+BEGIN
+    INSERT INTO applicationform_new (
+        student_id,
+        program_id,
+        application_date,
+        status
+    )
+    VALUES (
+        p_student_id,
+        p_program_id,
+        p_application_date,
+        'Submitted'
+    );
+END $$
+
+DELIMITER ;
